@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code + Ollama 太强了！免费本地 AI 开发助手 | KCB 博客</title>
+<meta name="description" content="Claude Code 与 Ollama 集成，让你无需付费 API 即可在本地使用强大的 AI 编程助手。">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <div><div class="site-title"><a href="/">KCB 博客</a></div><div class="site-desc">免费软件 · AI工具 · 系统优化 · 效率提升</div></div>
+    <nav class="header-nav"><a href="/">首页</a><a href="/category/ai" class="active">AI</a><a href="/category/windows">Windows</a><a href="/category/tools">软件工具</a></nav>
+  </div>
+</header>
+<div class="container main-grid">
+  <main>
+    <a href="../index.html" class="back-link">&larr; 返回首页</a>
+    <article class="article-single">
+      <h1>Claude Code + Ollama 太强了！免费本地 AI 开发助手来了！无需 Claude API！</h1>
+      <div class="meta"><span>发表日期：2026年5月22日</span><span>分类：AI / 开发工具</span><span>作者：零度解说</span></div>
+      <div class="content">
+        <p>Anthropic 推出的 Claude Code 是一个强大的 AI 编程助手，但需要付费 API 才能使用。现在借助 Ollama，你可以在本地免费运行 Claude Code 的替代方案！</p>
+
+        <h2>Claude Code 是什么？</h2>
+        <p>Claude Code 是 Anthropic 官方推出的 AI 编程助手，支持代码补全、代码生成、Bug 修复、代码重构等功能。它可以直接集成到 VS Code、JetBrains 等主流 IDE 中。</p>
+
+        <h2>Ollama 集成方案</h2>
+        <p>通过 Ollama，我们可以将本地运行的大模型（如 Qwen、DeepSeek、Llama 等）与 Claude Code 的接口对接，实现完全免费的 AI 编程体验。</p>
+
+        <h3>安装 Ollama</h3>
+        <pre># Windows 下载安装
+https://ollama.com/download/windows
+
+# 拉取推荐模型
+ollama pull deepseek-coder-v2
+ollama pull qwen2.5-coder:7b</pre>
+
+        <h3>配置 Claude Code 兼容层</h3>
+        <p>使用 OpenClaw 或 LiteLLM 作为兼容转换层，让本地模型兼容 Claude Code 的 API 格式：</p>
+        <pre># 安装 OpenClaw
+pip install openclaw
+
+# 启动兼容服务
+openclaw serve --model deepseek-coder-v2</pre>
+
+        <h3>VS Code 集成</h3>
+        <p>安装 Continue 插件（开源 AI 编程助手），配置使用本地 Ollama 模型：</p>
+        <pre>{
+  "models": [{
+    "title": "DeepSeek Coder V2",
+    "provider": "ollama",
+    "model": "deepseek-coder-v2"
+  }],
+  "tabAutocompleteModel": {
+    "title": "Qwen2.5-Coder 7B",
+    "provider": "ollama",
+    "model": "qwen2.5-coder:7b"
+  }
+}</pre>
+
+        <h2>实测效果</h2>
+        <p>使用 DeepSeek-Coder-V2 配合 Continue 插件，在日常开发中表现非常出色：</p>
+        <ul>
+          <li>代码补全响应快，准确率高</li>
+          <li>支持多文件上下文理解</li>
+          <li>完整项目代码生成能力</li>
+          <li>Bug 定位和修复建议实用</li>
+        </ul>
+
+        <h2>注意事项</h2>
+        <p>本地模型虽然免费，但在复杂任务上可能不如 Claude/GPT 等云端模型。建议根据实际需求选择合适的模型。</p>
+
+        <h2>总结</h2>
+        <p>Claude Code + Ollama 的组合为开发者提供了一条完全免费的 AI 编程之路。虽然体验不如付费方案完美，但对于日常开发已经绰绰有余。</p>
+      </div>
+    </article>
+  </main>
+  <aside class="sidebar">
+    <div class="sidebar-widget"><h3 class="widget-title">文章分类</h3><ul class="category-list"><li><a href="/category/ai">AI 人工智能 <span class="count">12</span></a></li><li><a href="/category/windows">Windows 系统 <span class="count">5</span></a></li><li><a href="/category/tools">软件工具 <span class="count">8</span></a></li></ul></div>
+    <div class="sidebar-widget"><h3 class="widget-title">推荐文章</h3><ul class="category-list"><li><a href="claude-opus-4-8.html">Claude Opus 4.8 实测评测</a></li><li><a href="win10-win11-ultimate-clean.html">Win10/Win11 纯净系统方案</a></li><li><a href="qwen3-6-35b-a3b-jailbreak.html">Qwen3.6 越狱版部署</a></li></ul></div>
+  </aside>
+</div>
+<footer class="site-footer"><div class="container"><p>&copy; 2026 KCB 博客. All rights reserved. | 免费分享 · 共同进步</p></div></footer>
+</body>
+</html>

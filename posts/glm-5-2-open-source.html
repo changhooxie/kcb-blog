@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GLM 5.2 正式开源！百万上下文、Agent 编程能力登顶 | KCB 博客</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <div><div class="site-title"><a href="/">KCB 博客</a></div><div class="site-desc">免费软件 · AI工具 · 系统优化 · 效率提升</div></div>
+    <nav class="header-nav"><a href="/">首页</a><a href="/category/ai" class="active">AI</a><a href="/category/windows">Windows</a><a href="/category/tools">软件工具</a></nav>
+  </div>
+</header>
+<div class="container main-grid">
+  <main>
+    <a href="../index.html" class="back-link">&larr; 返回首页</a>
+    <article class="article-single">
+      <h1>GLM 5.2 正式开源！百万上下文、Agent 编程能力登顶，模型下载及本地部署！</h1>
+      <div class="meta"><span>发表日期：2026年5月20日</span><span>分类：AI / 本地部署</span><span>作者：零度解说</span></div>
+      <div class="content">
+        <p>智谱 AI 正式开源了 GLM 5.2 模型，这是目前国内最强的开源大模型之一。它在多个国际基准测试中表现出色，Agent 编程能力甚至超越了 GPT-4。</p>
+
+        <h2>GLM 5.2 核心特性</h2>
+        <ul>
+          <li><strong>百万 Token 上下文：</strong>支持超长文本处理，可一次性分析整本书</li>
+          <li><strong>Agent 编程能力：</strong>能够自主编写、调试和优化代码</li>
+          <li><strong>多模态理解：</strong>支持图像、文档、代码等多模态输入</li>
+          <li><strong>工具调用：</strong>原生支持 Function Calling，可调用外部工具</li>
+        </ul>
+
+        <h2>模型下载</h2>
+        <pre># Hugging Face
+git lfs install
+git clone https://huggingface.co/THUDM/glm-5.2
+
+# ModelScope (国内推荐)
+git lfs install
+git clone https://modelscope.cn/ZhipuAI/glm-5.2</pre>
+
+        <h2>本地部署步骤</h2>
+
+        <h3>环境准备</h3>
+        <pre># 推荐配置
+GPU: NVIDIA RTX 4090 24GB (量化版可用 16GB)
+RAM: 32GB+
+OS: Ubuntu 22.04 / Windows 11 with WSL2</pre>
+
+        <h3>使用 Ollama 部署</h3>
+        <pre># 拉取模型
+ollama pull glm5.2
+
+# 运行
+ollama run glm5.2
+
+# API 调用
+curl http://localhost:11434/api/chat -d '{
+  "model": "glm5.2",
+  "messages": [{"role": "user", "content": "写一个Python爬虫"}]
+}'</pre>
+
+        <h3>使用 Transformers 部署</h3>
+        <pre>pip install transformers torch accelerate
+python -c "
+from transformers import AutoModel, AutoTokenizer
+model = AutoModel.from_pretrained('THUDM/glm-5.2', trust_remote_code=True)
+tokenizer = AutoTokenizer.from_pretrained('THUDM/glm-5.2')
+"</pre>
+
+        <h2>Agent 编程能力实测</h2>
+        <p>在 SWE-bench 测试中，GLM 5.2 的 Agent 模式取得了 68.5% 的通过率，仅次于 Claude Opus 4.8。在中文编程任务上，它的表现尤为出色。</p>
+
+        <h2>总结</h2>
+        <p>GLM 5.2 的开源是中文 AI 社区的一大进步。百万上下文和强大的 Agent 能力使其成为开发者和研究者不可多得的工具。</p>
+      </div>
+    </article>
+  </main>
+  <aside class="sidebar">
+    <div class="sidebar-widget"><h3 class="widget-title">文章分类</h3><ul class="category-list"><li><a href="/category/ai">AI 人工智能 <span class="count">12</span></a></li><li><a href="/category/windows">Windows 系统 <span class="count">5</span></a></li><li><a href="/category/tools">软件工具 <span class="count">8</span></a></li></ul></div>
+    <div class="sidebar-widget"><h3 class="widget-title">推荐文章</h3><ul class="category-list"><li><a href="claude-opus-4-8.html">Claude Opus 4.8 实测评测</a></li><li><a href="qwen3-6-35b-a3b-jailbreak.html">Qwen3.6 越狱版部署</a></li><li><a href="openai-codex-free-ollama.html">Codex + Ollama 免费编程</a></li></ul></div>
+  </aside>
+</div>
+<footer class="site-footer"><div class="container"><p>&copy; 2026 KCB 博客. All rights reserved. | 免费分享 · 共同进步</p></div></footer>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenAI Codex 彻底免费了！Ollama 接管 AI 编程 Agent | KCB 博客</title>
+<meta name="description" content="OpenAI Codex CLI 免费开源，结合 Ollama 本地模型，让你的 AI 编程助手完全免费。">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <div><div class="site-title"><a href="/">KCB 博客</a></div><div class="site-desc">免费软件 · AI工具 · 系统优化 · 效率提升</div></div>
+    <nav class="header-nav"><a href="/">首页</a><a href="/category/ai" class="active">AI</a><a href="/category/windows">Windows</a><a href="/category/tools">软件工具</a></nav>
+  </div>
+</header>
+<div class="container main-grid">
+  <main>
+    <a href="../index.html" class="back-link">&larr; 返回首页</a>
+    <article class="article-single">
+      <h1>OpenAI Codex 彻底免费了！Ollama 接管 AI 编程 Agent，本地大模型开始自动干活！真爽</h1>
+      <div class="meta"><span>发表日期：2026年5月12日</span><span>分类：AI / 开发工具</span><span>作者：零度解说</span></div>
+      <div class="content">
+        <p>OpenAI 近日宣布 Codex CLI 彻底免费开源！这意味着任何人都可以免费使用 Codex 的编程能力。更令人兴奋的是，通过 Ollama 集成，你还可以用本地大模型来驱动 Codex，实现完全离线的 AI 编程体验。</p>
+
+        <h2>Codex CLI 是什么？</h2>
+        <p>Codex CLI 是 OpenAI 推出的命令行编程助手工具，可以直接在终端中执行代码生成、调试、重构等任务。它采用 Agent 模式，可以自主规划、执行和迭代代码修改。</p>
+
+        <h2>免费方案一：使用 OpenAI 免费额度</h2>
+        <p>OpenAI 为 Codex CLI 提供了免费使用额度，注册即可获得。对于个人开发者来说，免费额度足够日常使用。</p>
+
+        <h2>免费方案二：Ollama 本地模型</h2>
+        <p>如果你想要完全免费且无限制的使用体验，可以使用 Ollama 本地模型作为 Codex 的后端：</p>
+
+        <h3>安装 Codex CLI</h3>
+        <pre># 克隆仓库
+git clone https://github.com/openai/codex-cli
+cd codex-cli
+
+# 安装依赖
+npm install
+
+# 配置环境
+echo "OPENAI_API_KEY=你的密钥" > .env</pre>
+
+        <h3>配置 Ollama 后端</h3>
+        <pre># 使用 LiteLLM 作为代理
+pip install litellm
+
+# 启动代理服务
+python -m litellm --model ollama/qwen2.5-coder:7b --port 8000
+
+# 设置 Codex 使用代理
+set OPENAI_BASE_URL=http://localhost:8000</pre>
+
+        <h3>开始使用</h3>
+        <pre># 在项目目录中运行
+codex "帮我创建一个 REST API 服务"
+
+# Codex 会自动分析需求、编写代码、创建文件</pre>
+
+        <h2>实际体验</h2>
+        <p>使用 Qwen2.5-Coder:7b 模型配合 Codex CLI，在日常开发任务中表现令人满意。虽然响应速度不如云端 GPT-4，但胜在完全免费、无使用限制。</p>
+
+        <h2>适用场景</h2>
+        <ul>
+          <li>快速原型开发</li>
+          <li>自动化脚本编写</li>
+          <li>代码重构和优化</li>
+          <li>学习和教学</li>
+        </ul>
+
+        <h2>总结</h2>
+        <p>OpenAI Codex CLI 免费开源 + Ollama 本地模型 = 完全免费的 AI 编程助手。这是一个里程碑式的组合，让 AI 编程真正走进每个开发者的日常。</p>
+      </div>
+    </article>
+  </main>
+  <aside class="sidebar">
+    <div class="sidebar-widget"><h3 class="widget-title">文章分类</h3><ul class="category-list"><li><a href="/category/ai">AI 人工智能 <span class="count">12</span></a></li><li><a href="/category/windows">Windows 系统 <span class="count">5</span></a></li><li><a href="/category/tools">软件工具 <span class="count">8</span></a></li></ul></div>
+    <div class="sidebar-widget"><h3 class="widget-title">推荐文章</h3><ul class="category-list"><li><a href="claude-opus-4-8.html">Claude Opus 4.8 实测评测</a></li><li><a href="win10-win11-ultimate-clean.html">Win10/Win11 纯净系统方案</a></li><li><a href="qwen3-6-35b-a3b-jailbreak.html">Qwen3.6 越狱版部署</a></li></ul></div>
+  </aside>
+</div>
+<footer class="site-footer"><div class="container"><p>&copy; 2026 KCB 博客. All rights reserved. | 免费分享 · 共同进步</p></div></footer>
+</body>
+</html>
